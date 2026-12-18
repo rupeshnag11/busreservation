@@ -12,5 +12,13 @@ session = sessionmaker(autocommit=False, autoflush=False, bind=engine) #Creates 
 #session = Session() → Creates a session instance to execute queries.
 #sessionmaker(bind=engine) → Associates the database engine with a session.
 
+#Creates and manages database sessions
+def get_db():
+    db=session()
+    try:
+        yield db
+    finally:
+        db.close()
+
 with engine.connect() as connection:
     print("database connected successfully")

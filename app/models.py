@@ -46,6 +46,7 @@ class User(Base):
     email_id = Column(String, nullable=False)
     dob = Column(Date, nullable=False)
     address = Column(String, nullable=False)
+    password_hash = Column(String, nullable=False)
 
 
 class Passenger(Base):

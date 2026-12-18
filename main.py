@@ -5,8 +5,10 @@ from app.database import engine
 from sqlalchemy.orm import Session #create and manage database sessions for executing SQLAlchemy queries and operations.
 from app import models
 from datetime import date,time
+from app.auth.auth import router as auth_router
 
 app= FastAPI()
+app.include_router(auth_router)
 Base.metadata.create_all(bind=engine) #Create the tables in PostgreSQL (skips if they already exist)
 
 inspector =inspect(engine)
