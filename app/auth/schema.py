@@ -20,4 +20,7 @@ class UserResponse(BaseModel):
 class LoginRequest(BaseModel):
     email_id:EmailStr
     password:str
-    
+
+class Token(BaseModel): #oauth
+    access_token:str
+    token_type:str = "bearer"
