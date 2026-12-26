@@ -1,10 +1,7 @@
 from fastapi import FastAPI
 from sqlalchemy import inspect
 from app.base import Base
-from app.database import engine
-from sqlalchemy.orm import Session #create and manage database sessions for executing SQLAlchemy queries and operations.
-from app import models
-from datetime import date
+from app.database import engine #create and manage database sessions for executing SQLAlchemy queries and operations.
 from app.auth.auth import router as auth_router
 
 from app.routers import (
@@ -26,6 +23,20 @@ from app.routers import (
 app= FastAPI()
 app.include_router(auth_router)
 Base.metadata.create_all(bind=engine) #Create the tables in PostgreSQL (skips if they already exist)
+
+app.include_router(bus_operator.router)
+app.include_router(bus.router)
+app.include_router(route.router)
+app.include_router(route_stop.router)
+app.include_router(bus_schedule.router)
+app.include_router(bus_seat.router)
+app.include_router(user.router)
+app.include_router(passenger.router)
+app.include_router(driver.router)
+app.include_router(schedule_driver.router)
+app.include_router(booking.router)
+app.include_router(seat_booking.router)
+app.include_router(payment.router)
 
 inspector =inspect(engine)
 tables=inspector.get_table_names()
