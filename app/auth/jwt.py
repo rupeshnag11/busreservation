@@ -7,6 +7,7 @@ from app.models import User
 from app.auth.utils import SECRET_KEY,ALGORITHM
 
 security=HTTPBearer()
+#HTTPBearer() is used to extract the JWT token from the HTTP request's Authorization header.
 
 def get_current_user(
     token=Depends(security),
