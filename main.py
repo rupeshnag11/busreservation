@@ -20,7 +20,7 @@ from app.routers import (
     payment
 )
 
-app= FastAPI()
+app= FastAPI(title="Bus Reservation API")
 app.include_router(auth_router)
 Base.metadata.create_all(bind=engine) #Create the tables in PostgreSQL (skips if they already exist)
 
@@ -41,6 +41,10 @@ app.include_router(payment.router)
 inspector =inspect(engine)
 tables=inspector.get_table_names()
 # bridge between your Python code and the database, allowing you to read metadata—like table names, columns, indexes, and foreign keys—without writing raw SQL queries.
+
+@app.get("/health")
+def health_check():
+    return {"status":"API is running"}
 
 print("All Database Tables:")
 
